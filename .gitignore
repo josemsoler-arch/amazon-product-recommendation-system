@@ -62,3 +62,5 @@ models/
 # Operating system
 .DS_Store
 Thumbs.db
+# Approved professional portfolio presentation
+!/presentation/Amazon_Product_Recommendation_Professional_Portfolio.pdf

@@ -2,6 +2,8 @@
 
 **Jose M. Soler** · Applied AI and Data Science · Independent academic portfolio project
 
+[View Professional Presentation (PDF)](presentation/Amazon_Product_Recommendation_Professional_Portfolio.pdf)
+
 [Explore the executed publication notebook](notebooks/Amazon_Product_Recommendation_V2_GitHub_Publication.ipynb) · [Academic baseline](documentation/academic-baseline.md) · [Version history](documentation/version-history.md)
 
 Which model estimates customer ratings most accurately, and which policy actually retrieves relevant products in the top ten? These are different objectives, and this project evaluates them separately.
@@ -10,12 +12,12 @@ Which model estimates customer ratings most accurately, and which policy actuall
 
 An original October 2026 elective project compared popularity, user-user similarity, item-item similarity and matrix factorization. The December 2026 **V2 professional extension** redesigned the validation around time, investigated ranking performance, and evaluated frozen settings against later historical ratings. It is a separate experiment from the assessed report.
 
-| V2 metric | Development validation | Reserved chronological test |
-|---|---:|---:|
-| Optimized SVD rating RMSE (lower is better) | 0.908738 | 0.853073 |
-| Smoothed popularity warm NDCG@10 | 0.036208 | 0.015564 |
-| Smoothed popularity warm Recall@10 | 6.97% | 2.09% |
-| Cold fallback NDCG@10 | 0.024857 | 0.017368 |
+| V2 metric                                   | Development validation | Reserved chronological test |
+| ------------------------------------------- | ---------------------: | --------------------------: |
+| Optimized SVD rating RMSE (lower is better) |               0.908738 |                    0.853073 |
+| Smoothed popularity warm NDCG@10            |               0.036208 |                    0.015564 |
+| Smoothed popularity warm Recall@10          |                  6.97% |                       2.09% |
+| Cold fallback NDCG@10                       |               0.024857 |                    0.017368 |
 
 **Decision:** retain tuned SVD as a conditional rating-estimation benchmark and smoothed popularity as the top-10 ranking benchmark. Lower rating error did not establish better retrieval. Only **2,012 of 1,571,868 reserved ratings (0.128%)** were warm novel eligible pairs; ranking quality is low. Neither benchmark is recommended for commercial deployment without new evidence.
 
@@ -32,10 +34,10 @@ Nested chronological partitions support the development experiment (1,153 warm n
 ## Rating model comparison
 
 | V2 development model | Baseline RMSE | Optimized RMSE | Optimized observed-rating F1 |
-|---|---:|---:|---:|
-| User–User KNN | 0.989890 | 0.959152 | 0.859462 |
-| Item–Item KNN | 1.000020 | 0.976700 | 0.850876 |
-| SVD | 0.912441 | **0.908738** | 0.863304 |
+| -------------------- | ------------: | -------------: | ---------------------------: |
+| User–User KNN        |      0.989890 |       0.959152 |                     0.859462 |
+| Item–Item KNN        |      1.000020 |       0.976700 |                     0.850876 |
+| SVD                  |      0.912441 |   **0.908738** |                     0.863304 |
 
 Grid search evaluated **63 configurations** on the earlier chronological development holdout: 18 per neighborhood family and 27 for SVD. Tuned SVD uses 20 epochs, learning rate 0.005, regularization 0.2 and random state 1. Tuned user-user KNN had the highest observed-rating precision (0.836991); tuned SVD led on RMSE, recall and F1.
 
